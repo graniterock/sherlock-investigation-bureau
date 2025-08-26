@@ -1,0 +1,193 @@
+{
+  "cases": {
+    "group-1806-fuelcloud-duplicates": {
+      "case_type": "grouped",
+      "primary_issue_number": 1806,
+      "all_issue_numbers": [1806, 1752],
+      "issue_titles": {
+        "1806": "unique_stg_fuelcloud__concrete_fuel_usage_stg_fuelcloud_concrete_primary_key",
+        "1752": "unique_stg_fuelcloud__concrete_fuel_usage_stg_fuelcloud_concrete_primary_key"
+      },
+      "grouping_reason": "identical test on same model with 1,820 duplicates - massive source system data quality issue",
+      "priority": "HIGH",
+      "detective_type": "data-forensics",
+      "resolution_strategy": "SOURCE_SYSTEM_FIX",
+      "target_models": ["stg_fuelcloud__concrete_fuel_usage"],
+      "github_created_at": "2025-08-12T14:30:19Z",
+      "github_updated_at": "2025-08-25T17:59:59Z",
+      "last_synced": "2025-08-25T18:15:00Z",
+      "status": "active",
+      "github_states": {"1806": "OPEN", "1752": "OPEN"},
+      "resolution_artifacts": {
+        "pr_number": null,
+        "pr_url": null,
+        "freshservice_ticket": null,
+        "resolution_date": null
+      }
+    },
+    "group-1796-safety-inspections-nulls": {
+      "case_type": "grouped", 
+      "primary_issue_number": 1796,
+      "all_issue_numbers": [1796, 1731],
+      "issue_titles": {
+        "1796": "rpt_safety_inspections - 13,531 null values across 5 tests",
+        "1731": "rpt_safety_inspections - 746 null values across 5 tests"
+      },
+      "grouping_reason": "same model with escalating null value failures (746 to 13,531) - source system integration breakdown",
+      "priority": "HIGH",
+      "detective_type": "data-forensics", 
+      "resolution_strategy": "SOURCE_SYSTEM_FIX",
+      "target_models": ["rpt_safety_inspections"],
+      "github_created_at": "2025-08-12T14:30:14Z",
+      "github_updated_at": "2025-08-23T14:30:17Z",
+      "last_synced": "2025-08-25T18:15:00Z",
+      "status": "active",
+      "github_states": {"1796": "OPEN", "1731": "OPEN"},
+      "resolution_artifacts": {
+        "pr_number": null,
+        "pr_url": null,
+        "freshservice_ticket": null,
+        "resolution_date": null
+      }
+    },
+    "group-1805-r468-schema-errors": {
+      "case_type": "grouped",
+      "primary_issue_number": 1805,
+      "all_issue_numbers": [1805, 1802, 1759, 1758],
+      "issue_titles": {
+        "1805": "unique_rpt_r468_reseller_and_non_taxable_customers_primary_key",
+        "1802": "not_null_rpt_r468_reseller_and_non_taxable_customers_primary_key", 
+        "1759": "unique_rpt_r468_reseller_and_non_taxable_customers_primary_key",
+        "1758": "not_null_rpt_r468_reseller_and_non_taxable_customers_primary_key"
+      },
+      "grouping_reason": "identical SQL compilation errors - invalid identifier 'PRIMARY_KEY' in test configurations",
+      "priority": "MEDIUM",
+      "detective_type": "data-forensics",
+      "resolution_strategy": "DBT_PR_FIX", 
+      "target_models": ["rpt_r468_reseller_and_non_taxable_customers"],
+      "github_created_at": "2025-08-12T14:30:19Z",
+      "github_updated_at": "2025-08-22T14:30:26Z",
+      "last_synced": "2025-08-25T20:30:00Z", 
+      "status": "pr_created",
+      "github_states": {"1805": "OPEN", "1802": "OPEN", "1759": "OPEN", "1758": "OPEN"},
+      "resolution_artifacts": {
+        "pr_number": 1814,
+        "pr_url": "https://github.com/graniterock/dbt_cloud/pull/1814",
+        "freshservice_ticket": null,
+        "resolution_date": null
+      }
+    },
+    "issue-1800-inventory-ledger-validation": {
+      "case_type": "single",
+      "primary_issue_number": 1800,
+      "all_issue_numbers": [1800],
+      "issue_titles": {
+        "1800": "Inventory Ledger Cross-System Validation Failures - JDE F4111 vs Data Mart Reconciliation"
+      },
+      "grouping_reason": "comprehensive single issue with detailed analysis",
+      "priority": "MEDIUM",
+      "detective_type": "data-forensics",
+      "resolution_strategy": "BUSINESS_LOGIC_REVIEW",
+      "target_models": ["stg_jde_prod__f4111_item_ledger", "dm_item_inventory_quantity_on_hand"],
+      "github_created_at": "2025-08-12T14:30:16Z",
+      "github_updated_at": "2025-08-25T16:46:58Z", 
+      "last_synced": "2025-08-25T18:15:00Z",
+      "status": "active",
+      "github_states": {"1800": "OPEN"},
+      "resolution_artifacts": {
+        "pr_number": null,
+        "pr_url": null,
+        "freshservice_ticket": null,
+        "resolution_date": null
+      }
+    },
+    "group-1799-accounting-master-units": {
+      "case_type": "grouped",
+      "primary_issue_number": 1799,
+      "all_issue_numbers": [1799, 1798, 1778, 1777],
+      "issue_titles": {
+        "1799": "stg_accounting_master_units - 1284 duplicates", 
+        "1798": "src_accounting__master_units - 107 duplicates",
+        "1778": "stg_accounting_master_units - 1284 duplicates",
+        "1777": "src_accounting__master_units - 107 duplicates"
+      },
+      "grouping_reason": "related source and staging models with massive duplicates from accounting master data",
+      "priority": "MEDIUM",
+      "detective_type": "data-forensics",
+      "resolution_strategy": "DBT_PR_FIX",
+      "target_models": ["src_accounting__master_units", "stg_accounting_master_units"],
+      "github_created_at": "2025-08-12T14:30:16Z",
+      "github_updated_at": "2025-08-22T14:30:21Z",
+      "last_synced": "2025-08-25T20:30:00Z",
+      "status": "resolved", 
+      "github_states": {"1799": "OPEN", "1798": "OPEN", "1778": "OPEN", "1777": "OPEN"},
+      "resolution_artifacts": {
+        "pr_number": 1809,
+        "pr_url": "https://github.com/graniterock/dbt_cloud/pull/1809",
+        "freshservice_ticket": null,
+        "resolution_date": "2025-08-15T21:01:15Z"
+      }
+    },
+    "group-1804-fuel-truck-duplicates": {
+      "case_type": "grouped",
+      "primary_issue_number": 1804,
+      "all_issue_numbers": [1804, 1795, 1792, 1789, 1751],
+      "issue_titles": {
+        "1804": "unique_fact_fuel_truck_summary_fact_fuel_truck_summary_unique_key",
+        "1795": "unique_rpt_fuel_truck_detail_rpt_fuel_truck_detail_unique_key",
+        "1792": "unique_fact_fuel_truck_detail_fact_fuel_truck_detail_unique_key", 
+        "1789": "unique_dm_fuel_truck_detail_dm_fuel_truck_detail_unique_key",
+        "1751": "unique_fact_fuel_truck_summary_fact_fuel_truck_summary_unique_key"
+      },
+      "grouping_reason": "related fuel truck models across data layers with consistent duplication pattern (4-32 records)",
+      "priority": "LOW",
+      "detective_type": "data-forensics",
+      "resolution_strategy": "DBT_PR_FIX",
+      "target_models": ["fact_fuel_truck_summary", "fact_fuel_truck_detail", "dm_fuel_truck_detail", "rpt_fuel_truck_detail"],
+      "github_created_at": "2025-08-12T14:30:18Z", 
+      "github_updated_at": "2025-08-12T14:30:18Z",
+      "last_synced": "2025-08-25T20:30:00Z",
+      "status": "pr_created",
+      "github_states": {"1804": "OPEN", "1795": "OPEN", "1792": "OPEN", "1789": "OPEN", "1751": "OPEN"},
+      "resolution_artifacts": {
+        "pr_number": 1816,
+        "pr_url": "https://github.com/graniterock/dbt_cloud/pull/1816",
+        "freshservice_ticket": null,
+        "resolution_date": null
+      }
+    }
+  },
+  "grouping_rules": {
+    "model_patterns": ["stg_", "src_", "fact_", "dm_", "rpt_"],
+    "test_patterns": ["unique_", "not_null_", "test_"],
+    "common_failures": ["duplicate", "null_value", "validation", "compilation_error"]
+  },
+  "summary": {
+    "total_issues": 29,
+    "total_cases": 6,
+    "issues_grouped": 23,
+    "issues_single": 6,
+    "priority_distribution": {
+      "HIGH": 2,
+      "MEDIUM": 3, 
+      "LOW": 1
+    },
+    "strategy_distribution": {
+      "SOURCE_SYSTEM_FIX": 2,
+      "DBT_PR_FIX": 3,
+      "BUSINESS_LOGIC_REVIEW": 1
+    },
+    "status_distribution": {
+      "active": 3,
+      "pr_created": 2,
+      "resolved": 1
+    },
+    "resolution_progress": {
+      "total_issues_with_prs": 13,
+      "issues_remaining_investigation": 16,
+      "pr_coverage_percentage": 45
+    }
+  },
+  "last_sync": "2025-08-25T18:15:00Z",
+  "github_repo": "graniterock/dbt_cloud"
+}
